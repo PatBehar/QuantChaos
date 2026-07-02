@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Vector Chaos</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="gameCanvas" aria-label="Vector Chaos arcade game"></canvas>
+
+    <div class="hud" aria-live="polite">
+      <div class="hud__left">
+        <div class="hud__stat">
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud__stat">
+          <span>Lives</span>
+          <strong id="livesValue">3</strong>
+        </div>
+        <div class="hud__stat">
+          <span>Wave</span>
+          <strong id="waveValue">1</strong>
+        </div>
+      </div>
+      <div class="hud__right">
+        <div class="hud__stat">
+          <span>Difficulty</span>
+          <strong id="difficultyValue">1.0x</strong>
+        </div>
+        <div class="hud__stat combo">
+          <span>Combo</span>
+          <strong id="comboValue">1x</strong>
+        </div>
+        <div class="hud__stat power">
+          <span>Weapon</span>
+          <strong id="powerValue">L1 Pulse</strong>
+        </div>
+      </div>
+    </div>
+
+    <div id="screenOverlay" class="screen screen--visible">
+      <div class="screen__panel">
+        <p class="screen__eyebrow">Neon Arcade Test</p>
+        <h1>Vector Chaos</h1>
+        <p class="screen__copy">
+          Drift through the grid, burn down incoming shapes, and evolve your
+          weapon into sharper neon patterns every few waves.
+        </p>
+
+        <div class="controls-grid" aria-label="Game controls">
+          <div class="control-desktop"><span>Move</span><strong>WASD / Arrow Keys</strong></div>
+          <div class="control-desktop"><span>Aim</span><strong>Mouse</strong></div>
+          <div class="control-desktop"><span>Shoot</span><strong>Click / Space</strong></div>
+          <div class="control-desktop"><span>Pause</span><strong>P</strong></div>
+          <div class="control-desktop"><span>Restart</span><strong>R</strong></div>
+          <div class="control-touch"><span>Move</span><strong>Left Stick</strong></div>
+          <div class="control-touch"><span>Aim + Shoot</span><strong>Right Stick</strong></div>
+          <div class="control-touch"><span>Pause</span><strong>II Button</strong></div>
+          <div class="control-touch"><span>Restart</span><strong>R Button</strong></div>
+        </div>
+
+        <button id="primaryAction" type="button">Start Game</button>
+        <p id="screenHint" class="screen__hint">Press Space or click Start Game</p>
+      </div>
+    </div>
+
+    <div class="mobile-actions" aria-label="Mobile actions">
+      <button id="mobilePause" class="mobile-action" type="button" aria-label="Pause">II</button>
+      <button id="mobileRestart" class="mobile-action" type="button" aria-label="Restart">R</button>
+    </div>
+
+    <div class="touch-controls" aria-hidden="true">
+      <div id="moveStick" class="joystick joystick--move" data-stick="move">
+        <span>Move</span>
+        <b class="joystick__knob"></b>
+      </div>
+      <div id="aimStick" class="joystick joystick--aim" data-stick="aim">
+        <span>Aim</span>
+        <b class="joystick__knob"></b>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
